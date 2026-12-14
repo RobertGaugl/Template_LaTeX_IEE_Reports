@@ -8,11 +8,21 @@ This repository contains a **LaTeX report template** developed by the Institute 
 </p>
 
 ## How to use?
-1) Download the ZIP file by clicking the green "**Code**" button and selecting "**Download ZIP**".
-2) Depending on your LaTeX editor:
-   - **Overleaf**: Click **New Project** > **Upload Project**, then select the downloaded ZIP file.
-   - **Other LaTeX editors**: Extract the ZIP file and open the files in your preferred editor.
-3) Read the content of the template carefully. It explains the intended structure of an IEE report and demonstrates how to use the most important commands, environments, and layout elements.
+
+1. Download the ZIP file by clicking the green **"Code"** button and selecting **"Download ZIP"**.
+2. Depending on your LaTeX editor:
+   - **Overleaf**: Click **New Project** > **Upload Project**, then select the downloaded ZIP file. Overleaf automatically handles the required compilation passes.
+   - **Other LaTeX editors**: Extract the ZIP file and open the files in your preferred editor. For local compilation, it is strongly recommended to use `latexmk`:
+     ```bash
+     latexmk -pdf main.tex
+     ```
+     The template requires multiple compilation passes to correctly resolve the positioning of graphical elements, sidebar content, cross-references, page numbering, and bibliography entries. Using `latexmk` ensures that all necessary compilation passes are performed automatically.
+     If you encounter layout or positioning issues, try a clean recompilation:
+     ```bash
+     latexmk -C main.tex
+     latexmk -pdf main.tex
+     ```
+3. Read the content of the template carefully. It explains the intended structure of an IEE report and demonstrates how to use the most important commands, environments, and layout elements.
 
 ## Overview
 
@@ -54,6 +64,8 @@ The main text area should contain the central narrative of the report.
 
 
 ## Release Notes
+- **2026-12-14:**
+   - Update front page
 - **2026-04-02:**
    - Add authors page
    - Automatic sizing of the cover page layout
